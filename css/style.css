@@ -335,3 +335,38 @@ body {
   }
 }
 
+.detail-section {
+  margin-top: 32px;
+}
+
+.detail-section h2 {
+  color: var(--heading-text);
+}
+
+#read-more-toggle {
+  padding: 4px 0;
+  color: var(--heading-text);
+  background: none;
+  border: 0;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.tour-faq {
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--control-radius);
+}
+
+.tour-faq summary {
+  color: var(--heading-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tour-faq p {
+  margin: 12px 0 0;
+}
+

@@ -93,3 +93,19 @@ function showTourDetails() {
 if (detailTitle) {
   showTourDetails();
 }
+
+const readMoreToggle = document.querySelector("#read-more-toggle");
+const overviewMore = document.querySelector("#tour-overview-more");
+
+// Show or hide the extra overview text and update the button label.
+function toggleOverview() {
+  const showMore = overviewMore.hidden;
+
+  overviewMore.hidden = !showMore;
+  readMoreToggle.textContent = showMore ? "Show less" : "Read more";
+  readMoreToggle.setAttribute("aria-expanded", String(showMore));
+}
+
+if (readMoreToggle && overviewMore) {
+  readMoreToggle.addEventListener("click", toggleOverview);
+}

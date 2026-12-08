@@ -35,10 +35,32 @@
     <div class="col-12 md:col-8">
       <img id="detail-image" class="img-fluid rounded" alt="" hidden>
 
-      <section aria-labelledby="overview-heading">
-        <h2 id="overview-heading">What to expect</h2>
-        <p>Follow your guide and pause along the route to observe wildlife from a distance.</p>
-      </section>
+      <section class="detail-section" aria-labelledby="overview-heading">
+  <h2 id="overview-heading">What to expect</h2>
+  <p>Follow your guide and pause along the route to observe wildlife from a distance.</p>
+  <p id="tour-overview-more" hidden>
+    Your guide will explain what to look and listen for along the route.
+    Wildlife sightings vary with the season, weather, and time of day.
+  </p>
+  <button type="button" id="read-more-toggle"
+    aria-expanded="false" aria-controls="tour-overview-more">
+    Read more
+  </button>
+</section>
+
+<section class="detail-section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently asked questions</h2>
+
+  <details class="tour-faq">
+    <summary>What should I bring?</summary>
+    <p>Bring water, weather-appropriate layers, and footwear suited to the tour.</p>
+  </details>
+
+  <details class="tour-faq">
+    <summary>What happens if it rains?</summary>
+    <p>Contact us before your tour if you’re unsure whether the weather will affect your plans.</p>
+  </details>
+</section>
     </div>
 
     <aside class="col-12 md:col-4" aria-labelledby="tour-facts-heading">
