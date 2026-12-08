@@ -77,3 +77,71 @@ body {
   background-color: #e5f2e9;
   border-radius: 999px;
 }
+
+.page-shell {
+  width: calc(100% - 40px);
+  max-width: 1312px;
+  margin: 32px auto 48px;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 24px;
+  padding: 12px;
+  background-color: var(--sage);
+  border-radius: 16px;
+}
+
+.hero-copy {
+  padding: 24px clamp(8px, 2.5vw, 36px);
+}
+
+.hero-label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  color: var(--forest-green);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 12px 20px;
+  color: #fff;
+  background-color: var(--forest-green);
+  border-radius: var(--control-radius);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-photo {
+  min-height: 396px;
+  background-color: #b8c9b5;
+  border-radius: 12px;
+}
+
+.tour-section {
+  margin-top: 40px;
+}
+
+@media (max-width: 767px) {
+  .page-shell {
+    margin-top: 20px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero-photo {
+    min-height: 172px;
+  }
+}
