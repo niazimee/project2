@@ -162,3 +162,31 @@ body {
   color: #fff;
   background-color: var(--forest-green);
 }
+
+[data-bs-theme="dark"] {
+  --page-background: #111c16;
+  --body-text: #dce8d8;
+  --sage: #263a2d;
+}
+
+[data-bs-theme="dark"] .site-header,
+[data-bs-theme="dark"] .card {
+  color: var(--body-text);
+  background-color: #1b2a21;
+}
+
+[data-bs-theme="dark"] .site-brand,
+[data-bs-theme="dark"] .site-nav-links a,
+[data-bs-theme="dark"] .hero-copy h1 {
+  color: #e5f2e9;
+}
+
+[data-bs-theme="dark"] #theme-toggle {
+  color: #e5f2e9;
+  background-color: #263a2d;
+  border-color: #a9c0ac;
+}
+
+[data-bs-theme="dark"] .card a {
+  color: #bce2c7;
+}

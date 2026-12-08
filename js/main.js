@@ -54,3 +54,18 @@ if (tourList) {
   renderTours();
   tourList.addEventListener("click", toggleSavedTour);
 }
+
+const themeToggle = document.querySelector("#theme-toggle");
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const isDark = root.dataset.bsTheme !== "dark";
+
+  root.dataset.bsTheme = isDark ? "dark" : "light";
+  themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", toggleTheme);
+}
