@@ -9,19 +9,45 @@
 </head>
 <body>
 <header class="site-header">
-  <nav class="site-nav" aria-label="Main navigation">
-    <a class="site-brand" href="index.html">Wildlife Tours</a>
+  <nav class="navbar md:navbar-expand bg-1" aria-label="Main navigation">
+    <div class="container-fluid site-nav">
+      <a class="navbar-brand site-brand" href="index.html">Wildlife Tours</a>
 
-    <ul class="site-nav-links">
-      <li><a href="index.html" aria-current="page">Explore Tours</a></li>
-      <li><a href="detail.html">Tour Details</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-
-    <div class="site-nav-controls">
-      <button type="button" id="theme-toggle" aria-pressed="false">
-        Dark Mode
+      <button type="button" class="navbar-toggler"
+        data-bs-toggle="drawer" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false">
+        Menu
       </button>
+
+      <dialog class="drawer drawer-end" id="navbarNav" tabindex="-1"
+        aria-labelledby="navbarNavLabel">
+        <div class="drawer-header">
+          <p class="drawer-title" id="navbarNavLabel">Menu</p>
+          <button type="button" class="btn-close"
+            data-bs-dismiss="drawer" aria-label="Close menu"></button>
+        </div>
+
+        <div class="drawer-body">
+          <ul class="nav navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html" aria-current="page">
+                Explore Tours
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="detail.html">Tour Details</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+
+          <button type="button" id="theme-toggle" aria-pressed="false">
+            Dark Mode
+          </button>
+        </div>
+      </dialog>
+
       <span id="saved-count" aria-live="polite">Saved: 0</span>
     </div>
   </nav>
