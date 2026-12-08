@@ -3,16 +3,47 @@
   --sage: #dce8d8;
   --page-background: #f7f8f4;
   --body-text: #405246;
+  --heading-text: #174a32;
+  --nav-text: #24352b;
+  --surface: #fff;
+  --card-border: #dce8d8;
+  --control-border: #53675a;
   --control-radius: 8px;
+  --content-width: 1312px;
+}
+
+[data-bs-theme="dark"] {
+  --sage: #263a2d;
+  --page-background: #111c16;
+  --body-text: #dce8d8;
+  --heading-text: #e5f2e9;
+  --nav-text: #e5f2e9;
+  --surface: #1b2a21;
+  --card-border: #53675a;
+  --control-border: #a9c0ac;
 }
 
 body {
+  margin: 0;
   background-color: var(--page-background);
   color: var(--body-text);
 }
 
+:where(a, button):focus-visible {
+  outline: 3px solid #468e68;
+  outline-offset: 3px;
+}
+
+.site-nav,
+.page-shell,
+.site-footer-inner {
+  width: calc(100% - 40px);
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
 .site-header {
-  background-color: #fff;
+  background-color: var(--surface);
 }
 
 .site-nav {
@@ -21,15 +52,12 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  width: calc(100% - 40px);
-  max-width: 1312px;
   min-height: 80px;
-  margin-inline: auto;
   padding-block: 12px;
 }
 
 .site-brand {
-  color: var(--forest-green);
+  color: var(--heading-text);
   font-size: 24px;
   font-weight: 700;
   text-decoration: none;
@@ -50,25 +78,29 @@ body {
 }
 
 .site-nav-links a {
-  color: #24352b;
+  color: var(--nav-text);
   text-decoration: none;
 }
 
 .site-nav-links a[aria-current="page"] {
-  color: var(--forest-green);
+  color: var(--heading-text);
   font-weight: 600;
   text-decoration: underline;
 }
 
 #theme-toggle,
 #saved-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 8px 16px;
 }
 
 #theme-toggle {
-  color: #24352b;
-  background-color: #fff;
-  border: 1px solid #53675a;
+  color: var(--nav-text);
+  background-color: var(--surface);
+  border: 1px solid var(--control-border);
   border-radius: var(--control-radius);
 }
 
@@ -79,9 +111,7 @@ body {
 }
 
 .page-shell {
-  width: calc(100% - 40px);
-  max-width: 1312px;
-  margin: 32px auto 48px;
+  margin-block: 32px 28px;
 }
 
 .home-hero {
@@ -99,6 +129,7 @@ body {
 }
 
 .hero-label {
+  color: var(--heading-text);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -106,19 +137,29 @@ body {
 }
 
 .hero-copy h1 {
-  color: var(--forest-green);
+  color: var(--heading-text);
   font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
   line-height: 1.15;
 }
 
-.hero-button {
-  display: inline-block;
-  padding: 12px 20px;
+.hero-button,
+#tour-list .card a[href^="detail.html"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
   color: #fff;
   background-color: var(--forest-green);
+  border: 1px solid var(--forest-green);
   border-radius: var(--control-radius);
   font-weight: 600;
   text-decoration: none;
+}
+
+.hero-button {
+  min-width: 176px;
+  min-height: 52px;
 }
 
 .hero-photo {
@@ -131,7 +172,137 @@ body {
 }
 
 .tour-section {
-  margin-top: 40px;
+  margin-top: 28px;
+}
+
+#tours-heading {
+  margin: 0 0 36px;
+  color: var(--heading-text);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 44px;
+}
+
+#tour-list.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  margin: 0;
+}
+
+#tour-list > article {
+  width: auto;
+  max-width: none;
+  margin: 0 !important;
+  padding: 0;
+}
+
+#tour-list .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 352px;
+  overflow: hidden;
+  color: var(--body-text);
+  background-color: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+}
+
+#tour-list .card-img-top {
+  display: block;
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+}
+
+#tour-list .card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 19px 19px;
+}
+
+#tour-list .card-body > p:first-child {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+#tour-list .card-title {
+  margin: 0 0 8px;
+  color: var(--heading-text);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+#tour-list .card-text {
+  margin: 0 0 12px;
+  line-height: 24px;
+}
+
+#tour-list .tour-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+#tour-list [data-save-id],
+#tour-list .card a[href^="detail.html"] {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+#tour-list [data-save-id] {
+  min-width: 104px;
+  padding: 8px 16px;
+  color: var(--forest-green);
+  background-color: #fff;
+  border: 1px solid var(--forest-green);
+  border-radius: var(--control-radius);
+  font-weight: 600;
+}
+
+#tour-list [data-save-id][aria-pressed="true"] {
+  color: #fff;
+  background-color: var(--forest-green);
+}
+
+#tour-list .card a[href^="detail.html"] {
+  min-width: 120px;
+}
+
+.site-footer {
+  color: #fff;
+  background-color: var(--forest-green);
+}
+
+.site-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding-block: 12px;
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+
+@media (max-width: 1199px) {
+  #tour-list.row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {
@@ -140,53 +311,27 @@ body {
   }
 
   .home-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
   .hero-photo {
     height: 172px;
   }
+
+  #tours-heading {
+    margin-bottom: 20px;
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  #tour-list.row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  #tour-list .card-img-top {
+    height: 144px;
+  }
 }
 
-#tour-list [data-save-id] {
-  min-height: 44px;
-  padding: 8px 16px;
-  color: var(--forest-green);
-  background-color: #fff;
-  border: 1px solid var(--forest-green);
-  border-radius: var(--control-radius);
-}
-
-#tour-list [data-save-id][aria-pressed="true"] {
-  color: #fff;
-  background-color: var(--forest-green);
-}
-
-[data-bs-theme="dark"] {
-  --page-background: #111c16;
-  --body-text: #dce8d8;
-  --sage: #263a2d;
-}
-
-[data-bs-theme="dark"] .site-header,
-[data-bs-theme="dark"] .card {
-  color: var(--body-text);
-  background-color: #1b2a21;
-}
-
-[data-bs-theme="dark"] .site-brand,
-[data-bs-theme="dark"] .site-nav-links a,
-[data-bs-theme="dark"] .hero-copy h1 {
-  color: #e5f2e9;
-}
-
-[data-bs-theme="dark"] #theme-toggle {
-  color: #e5f2e9;
-  background-color: #263a2d;
-  border-color: #a9c0ac;
-}
-
-[data-bs-theme="dark"] .card a {
-  color: #bce2c7;
-}

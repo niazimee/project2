@@ -15,11 +15,14 @@ function renderTours() {
           <p>${tour.category} · ${tour.duration} · ${tour.difficulty}</p>
           <h3 class="card-title">${tour.title}</h3>
           <p class="card-text">${tour.description}</p>
-          <a href="detail.html?id=${encodeURIComponent(tour.id)}">Details</a>
-          <button type="button" data-save-id="${tour.id}" aria-pressed="false">
-            Save
-          </button>
-        </div>
+          <div class="tour-card-actions">
+  <button type="button" data-save-id="${tour.id}" aria-pressed="false">
+    Save
+  </button>
+  <a class="tour-details-button" href="detail.html?id=${encodeURIComponent(tour.id)}">
+    Details
+  </a>
+</div>
       </div>
     </article>
   `).join("");
