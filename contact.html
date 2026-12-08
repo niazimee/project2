@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wildlife Tours Catalogue</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="site-brand" href="index.html">Wildlife Tours</a>
+
+    <ul class="site-nav-links">
+      <li><a href="index.html">Explore Tours</a></li>
+      <li><a href="detail.html">Tour Details</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+
+    <div class="site-nav-controls">
+      <button type="button" id="theme-toggle" aria-pressed="false">
+        Dark Mode
+      </button>
+      <span id="saved-count" aria-live="polite">Saved: 0</span>
+    </div>
+  </nav>
+</header>
+
+  <main class="page-shell contact-page">
+  <h1>Contact Wildlife Tours</h1>
+  <p>Have a question about a tour? Send us a message.</p>
+
+  <form id="contact-form" class="contact-form">
+    <div class="row">
+      <div class="col-12 md:col-6 mb-3">
+        <label class="form-label" for="first-name">First name</label>
+        <input class="form-control" id="first-name" name="firstName"
+          type="text" autocomplete="given-name" required>
+      </div>
+
+      <div class="col-12 md:col-6 mb-3">
+        <label class="form-label" for="last-name">Last name</label>
+        <input class="form-control" id="last-name" name="lastName"
+          type="text" autocomplete="family-name" required>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control" id="email" name="email"
+        type="email" autocomplete="email" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="topic">Topic</label>
+      <select class="form-select" id="topic" name="topic" required>
+        <option value="" selected disabled>Select a topic</option>
+        <option value="tour">Tour inquiry</option>
+        <option value="accessibility">Accessibility</option>
+        <option value="other">Other question</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="message">Message</label>
+      <textarea class="form-control" id="message" name="message" rows="5"
+        maxlength="500" aria-describedby="message-count" required></textarea>
+      <p id="message-count" class="message-count">0 / 500 characters</p>
+    </div>
+
+    <div class="form-check mb-3">
+      <input class="form-check-input" id="consent" name="consent"
+        type="checkbox" required>
+      <label class="form-check-label" for="consent">
+        I agree to be contacted about my inquiry.
+      </label>
+    </div>
+
+    <button class="hero-button" type="submit">Send</button>
+    <p id="form-status" role="status"></p>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <strong>Wildlife Tours</strong>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+   <script src="js/data.js"></script>
+   <script src="js/main.js"></script>
+</body>
+</html>

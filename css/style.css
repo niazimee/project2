@@ -370,3 +370,30 @@ body {
   margin: 12px 0 0;
 }
 
+#detail-image {
+  width: 100%;
+  height: clamp(180px, 30vw, 320px);
+  object-fit: cover;
+}
+
+#tour-facts-heading {
+  color: var(--heading-text);
+}
+
+.tour-fact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tour-fact-grid > div {
+  padding: 16px;
+  background-color: var(--sage);
+  border-radius: var(--control-radius);
+}
+
+.tour-fact-grid strong,
+.tour-fact-grid span {
+  display: block;
+}
