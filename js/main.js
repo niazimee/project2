@@ -25,6 +25,32 @@ function renderTours() {
   `).join("");
 }
 
+const savedTours = new Set();
+const savedCount = document.querySelector("#saved-count");
+
+// Toggle one tour's saved state and update its button and the navbar count.
+function toggleSavedTour(event) {
+  const button = event.target.closest("button[data-save-id]");
+
+  if (!button) {
+    return;
+  }
+
+  const tourId = button.dataset.saveId;
+
+  if (savedTours.has(tourId)) {
+    savedTours.delete(tourId);
+  } else {
+    savedTours.add(tourId);
+  }
+
+  const isSaved = savedTours.has(tourId);
+  button.textContent = isSaved ? "Saved" : "Save";
+  button.setAttribute("aria-pressed", String(isSaved));
+  savedCount.textContent = `Saved: ${savedTours.size}`;
+}
+
 if (tourList) {
   renderTours();
+  tourList.addEventListener("click", toggleSavedTour);
 }
