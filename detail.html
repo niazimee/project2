@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wildlife Tours Catalogue</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="site-brand" href="index.html">Wildlife Tours</a>
+
+    <ul class="site-nav-links">
+      <li><a href="index.html">Explore Tours</a></li>
+      <li><a href="detail.html" aria-current="page">Tour Details</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="site-nav-controls">
+      <button type="button" id="theme-toggle" aria-pressed="false">
+        Dark Mode
+      </button>
+      <span id="saved-count" aria-live="polite">Saved: 0</span>
+    </div>
+  </nav>
+</header>
+
+<main class="page-shell">
+  <h1 id="detail-title">Tour Details</h1>
+  <p id="detail-description"></p>
+
+  <div class="row">
+    <div class="col-12 md:col-8">
+      <img id="detail-image" class="img-fluid rounded" alt="" hidden>
+
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">What to expect</h2>
+        <p>Follow your guide and pause along the route to observe wildlife from a distance.</p>
+      </section>
+    </div>
+
+    <aside class="col-12 md:col-4" aria-labelledby="tour-facts-heading">
+      <h2 id="tour-facts-heading">Tour facts</h2>
+      <dl>
+        <dt>Category</dt>
+        <dd id="detail-category"></dd>
+        <dt>Duration</dt>
+        <dd id="detail-duration"></dd>
+        <dt>Difficulty</dt>
+        <dd id="detail-difficulty"></dd>
+      </dl>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <strong>Wildlife Tours</strong>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+   <script src="js/data.js"></script>
+   <script src="js/main.js"></script>
+</body>
+</html>

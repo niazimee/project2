@@ -1,6 +1,5 @@
 const tourList = document.querySelector("#tour-list");
 
-// Generate one catalogue card for each tour on the homepage.
 function renderTours() {
   tourList.innerHTML = tours.map((tour) => `
     <article class="col-12 md:col-6 lg:col-4 mb-4">
@@ -31,7 +30,6 @@ function renderTours() {
 const savedTours = new Set();
 const savedCount = document.querySelector("#saved-count");
 
-// Toggle one tour's saved state and update its button and the navbar count.
 function toggleSavedTour(event) {
   const button = event.target.closest("button[data-save-id]");
 
@@ -71,4 +69,27 @@ function toggleTheme() {
 
 if (themeToggle) {
   themeToggle.addEventListener("click", toggleTheme);
+}
+
+const detailTitle = document.querySelector("#detail-title");
+
+// Load the tour selected on the homepage, or use the first tour by default.
+function showTourDetails() {
+  const tourId = new URLSearchParams(window.location.search).get("id");
+  const tour = tours.find((item) => item.id === tourId) ?? tours[0];
+  const detailImage = document.querySelector("#detail-image");
+
+  detailTitle.textContent = tour.title;
+  document.querySelector("#detail-description").textContent = tour.description;
+  document.querySelector("#detail-category").textContent = tour.category;
+  document.querySelector("#detail-duration").textContent = tour.duration;
+  document.querySelector("#detail-difficulty").textContent = tour.difficulty;
+
+  detailImage.src = tour.image;
+  detailImage.alt = tour.imageAlt;
+  detailImage.hidden = false;
+}
+
+if (detailTitle) {
+  showTourDetails();
 }
